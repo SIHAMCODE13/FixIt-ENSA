@@ -68,32 +68,32 @@
 <table>
   <tr>
     <td width="50%"><img src="FixIt_ENSA_README/docs/images/dashboard-requester.jpg" alt="Tableau de bord demandeur"><br><sub><b>Tableau de bord</b> : suivi de ses signalements</sub></td>
-    <td width="50%"><img src="docs/images/tickets-list.jpg" alt="Liste des signalements"><br><sub><b>Mes signalements</b> : recherche et filtres</sub></td>
+    <td width="50%"><img src="FixIt_ENSA_README/docs/images/tickets-list.jpg" alt="Liste des signalements"><br><sub><b>Mes signalements</b> : recherche et filtres</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/images/ticket-detail.jpg" alt="Détail d'un signalement"><br><sub><b>Détail</b> : description, photo, informations</sub></td>
-    <td width="50%"><img src="docs/images/ticket-photo.jpg" alt="Signalement avec photo"><br><sub><b>Signalement avec photo</b> (priorité Haute)</sub></td>
+    <td width="50%"><img src="FixIt_ENSA_README/docs/images/ticket-detail.jpg" alt="Détail d'un signalement"><br><sub><b>Détail</b> : description, photo, informations</sub></td>
+    <td width="50%"><img src="FixIt_ENSA_README/docs/images/ticket-photo.jpg" alt="Signalement avec photo"><br><sub><b>Signalement avec photo</b> (priorité Haute)</sub></td>
   </tr>
 </table>
 
 ### Espace administrateur
 
-<p align="center"><img src="docs/images/dashboard-admin-kpis.jpg" alt="Tableau de bord administrateur : indicateurs" width="90%"><br><sub><b>Vue d'ensemble</b> : signalements, ouverts, à affecter, en cours, à valider, clôturés, délai moyen</sub></p>
+<p align="center"><img src="FixIt_ENSA_README/docs/images/dashboard-admin-kpis.jpg" alt="Tableau de bord administrateur : indicateurs" width="90%"><br><sub><b>Vue d'ensemble</b> : signalements, ouverts, à affecter, en cours, à valider, clôturés, délai moyen</sub></p>
 
-<p align="center"><img src="docs/images/dashboard-admin-charts.jpg" alt="Tableau de bord administrateur : graphiques" width="90%"><br><sub><b>Statistiques</b> : statut, évolution sur 6 mois, catégorie, bâtiment, priorité, charge des techniciens</sub></p>
+<p align="center"><img src="FixIt_ENSA_README/docs/images/dashboard-admin-charts.jpg" alt="Tableau de bord administrateur : graphiques" width="90%"><br><sub><b>Statistiques</b> : statut, évolution sur 6 mois, catégorie, bâtiment, priorité, charge des techniciens</sub></p>
 
-<p align="center"><img src="docs/images/assign-dialog.jpg" alt="Affectation d'un technicien" width="90%"><br><sub><b>Affectation</b> d'un technicien et ajustement de la priorité</sub></p>
+<p align="center"><img src="FixIt_ENSA_README/docs/images/assign-dialog.jpg" alt="Affectation d'un technicien" width="90%"><br><sub><b>Affectation</b> d'un technicien et ajustement de la priorité</sub></p>
 
 ### Espace technicien
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/dashboard-technician.jpg" alt="Tableau de bord technicien"><br><sub><b>Tableau de bord</b> : mes interventions</sub></td>
-    <td width="50%"><img src="docs/images/technician-interventions.jpg" alt="Mes interventions"><br><sub><b>Mes interventions</b> : uniquement les tickets affectés</sub></td>
+    <td width="50%"><img src="FixIt_ENSA_README/docs/images/dashboard-technician.jpg" alt="Tableau de bord technicien"><br><sub><b>Tableau de bord</b> : mes interventions</sub></td>
+    <td width="50%"><img src="FixIt_ENSA_README/docs/images/technician-interventions.jpg" alt="Mes interventions"><br><sub><b>Mes interventions</b> : uniquement les tickets affectés</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/images/notifications.jpg" alt="Notifications"><br><sub><b>Notifications</b> d'affectation</sub></td>
-    <td width="50%" align="center"><img src="docs/images/ticket-history.jpg" alt="Historique d'un signalement" width="55%"><br><sub><b>Historique</b> complet du ticket</sub></td>
+    <td width="50%"><img src="FixIt_ENSA_README/docs/images/notifications.jpg" alt="Notifications"><br><sub><b>Notifications</b> d'affectation</sub></td>
+    <td width="50%" align="center"><img src="FixIt_ENSA_README/docs/images/ticket-history.jpg" alt="Historique d'un signalement" width="55%"><br><sub><b>Historique</b> complet du ticket</sub></td>
   </tr>
 </table>
 
@@ -105,20 +105,20 @@ Architecture en trois couches : frontend Angular, API REST Spring Boot sécuris�
 
 <table>
   <tr>
-    <td width="50%" align="center"><img src="docs/images/layers.png" alt="Architecture en couches" height="520"><br><sub>Couches présentation, métier et données</sub></td>
-    <td width="50%" align="center"><img src="docs/images/backend-flow.png" alt="Flux backend" height="520"><br><sub>Flux d'une requête dans le backend</sub></td>
+    <td width="50%" align="center"><img src="FixIt_ENSA_README/docs/images/layers.png" alt="Architecture en couches" height="520"><br><sub>Couches présentation, métier et données</sub></td>
+    <td width="50%" align="center"><img src="FixIt_ENSA_README/docs/images/backend-flow.png" alt="Flux backend" height="520"><br><sub>Flux d'une requête dans le backend</sub></td>
   </tr>
 </table>
 
 ## 🔄 Workflow d'un signalement
 
-<p align="center"><img src="docs/images/workflow.png" alt="Workflow des statuts" width="70%"></p>
+<p align="center"><img src="FixIt_ENSA_README/docs/images/workflow.png" alt="Workflow des statuts" width="70%"></p>
 
 Toute transition invalide est rejetée par l'API (`400`). Un refus de validation ramène le ticket à **En cours**, avec un motif obligatoire.
 
 ## 🗄️ Modèle de données
 
-<p align="center"><img src="docs/images/database-model.png" alt="Modèle de données" width="70%"></p>
+<p align="center"><img src="FixIt_ENSA_README/docs/images/database-model.png" alt="Modèle de données" width="70%"></p>
 
 Sept tables : `users`, `categories`, `buildings`, `rooms`, `tickets`, `ticket_history`, `notifications`. Le schéma est géré par `database/schema.sql` (`ddl-auto=none`).
 
@@ -245,22 +245,40 @@ curl -s -H "Authorization: Bearer $TOKEN" localhost:8080/api/dashboard/stats
 ## 📁 Structure du projet
 
 ```text
-├── database/          schema.sql + data.sql (données de démonstration)
-├── backend/           API Spring Boot (Maven)
-│   └── src/main/java/ma/ensaf/fixit/
-│       ├── controller/   endpoints REST
-│       ├── service/      logique métier et workflow
-│       ├── repository/   Spring Data JPA + Specifications
-│       ├── entity/       entités et énumérations
-│       ├── dto/          requêtes validées et réponses
-│       ├── mapper/       entité ⇄ DTO
-│       ├── security/     JWT, filtre, configuration
-│       └── exception/    gestion centralisée des erreurs
-└── src/app/           application Angular
-    ├── core/             services, guards, intercepteurs, modèles
-    ├── features/         auth, tickets, dashboard, users, notifications
-    ├── layout/           coquille (menu latéral, barre supérieure)
-    └── shared/           graphiques, dialogues, composants communs
+fixit-ensa/
+├── README.md
+├── database/
+│   ├── schema.sql
+│   └── data.sql
+├── backend/
+│   ├── pom.xml
+│   └── src/main/
+│       ├── java/ma/ensaf/fixit/
+│       │   ├── FixItApplication.java
+│       │   ├── config/          (OpenApiConfig, CorsConfig, WebConfig, DataInitializer)
+│       │   ├── security/        (SecurityConfig, JwtService, JwtAuthFilter, UserDetailsServiceImpl)
+│       │   ├── entity/          (User, Building, Room, Category, Ticket, TicketHistory, Notification + enums)
+│       │   ├── repository/      (un par entité + TicketSpecifications)
+│       │   ├── dto/             (request/ et response/)
+│       │   ├── service/         (AuthService, TicketService, UserService, NotificationService,
+│       │   │                     FileStorageService, DashboardService, ReferenceService)
+│       │   ├── controller/      (AuthController, TicketController, UserController,
+│       │   │                     NotificationController, DashboardController, ReferenceController)
+│       │   ├── exception/       (ResourceNotFound, BadRequest, Forbidden, GlobalExceptionHandler)
+│       │   └── mapper/
+│       └── resources/application.yml
+└── frontend/
+    ├── package.json, angular.json, proxy.conf.json
+    └── src/app/
+        ├── core/        (auth.service, jwt.interceptor, error.interceptor, guards, models)
+        ├── layout/      (shell avec sidenav + toolbar + cloche de notifications)
+        ├── features/
+        │   ├── auth/         (login, register)
+        │   ├── tickets/      (liste filtrable, création, détail + historique)
+        │   ├── dashboard/    (cartes KPI + graphiques)
+        │   ├── users/        (admin : gestion des comptes)
+        │   └── notifications/
+        └── shared/      (status-chip, confirm-dialog)
 ```
 
 ## 🔭 Perspectives
