@@ -15,7 +15,7 @@
   <img alt="OpenAPI" src="https://img.shields.io/badge/API-OpenAPI%203-85EA2D?logo=swagger&logoColor=black">
 </p>
 
-<img src="docs/images/login.jpg" alt="Page de connexion FixIt ENSA" width="85%">
+<img src="FixIt_ENSA_README/docs/images/login.jpg" alt="Page de connexion FixIt ENSA" width="85%">
 
 </div>
 
