@@ -1,0 +1,9 @@
+backend/target/
+backend/uploads/
+uploads/
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+.settings/
+.classpath
+.project

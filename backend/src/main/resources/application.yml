@@ -1,0 +1,48 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: fixit-ensa
+  datasource:
+    url: jdbc:mysql://localhost:3306/fixit_ensa?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none        # le schéma est géré par database/schema.sql
+    properties:
+      hibernate:
+        format_sql: false
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  jackson:
+    default-property-inclusion: always
+
+app:
+  jwt:
+    # Au moins 64 caractères. À remplacer en production via la variable JWT_SECRET.
+    secret: ${JWT_SECRET:fixit-ensa-demo-secret-key-change-me-in-production-0123456789-abcdefghij}
+    expiration-ms: 28800000   # 8 heures
+  upload-dir: ${UPLOAD_DIR:./uploads}
+  cors:
+    allowed-origins: http://localhost:4200
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    root: INFO
+    ma.ensaf.fixit: DEBUG
+
+
+#http://localhost:8080/swagger-ui/index.html#/
+
