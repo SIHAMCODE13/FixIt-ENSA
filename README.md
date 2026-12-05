@@ -101,7 +101,7 @@
 
 Architecture en trois couches : frontend Angular, API REST Spring Boot sécurisée par JWT, base MySQL.
 
-<p align="center"><img src="docs/images/architecture.png" alt="Architecture générale" width="90%"></p>
+<p align="center"><img src="FixIt_ENSA_README/docs/images/architecture.png" alt="Architecture générale" width="90%"></p>
 
 <table>
   <tr>
