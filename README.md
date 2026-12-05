@@ -67,7 +67,7 @@
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/dashboard-requester.jpg" alt="Tableau de bord demandeur"><br><sub><b>Tableau de bord</b> : suivi de ses signalements</sub></td>
+    <td width="50%"><img src="FixIt_ENSA_README/docs/images/dashboard-requester.jpg" alt="Tableau de bord demandeur"><br><sub><b>Tableau de bord</b> : suivi de ses signalements</sub></td>
     <td width="50%"><img src="docs/images/tickets-list.jpg" alt="Liste des signalements"><br><sub><b>Mes signalements</b> : recherche et filtres</sub></td>
   </tr>
   <tr>
