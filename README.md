@@ -1,108 +1,202 @@
-# FixIt ENSA — Gestion de la maintenance (ENSA Fès)
+# 🔧 FixIt ENSA — Gestion intelligente de la maintenance
 
-Application web de signalement et de suivi des problèmes de maintenance.
+<p align="center">
+  **Une plateforme web centralisée pour signaler, suivre et gérer les incidents de maintenance au sein de l'ENSA.**
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Angular-Frontend-DD0031?logo=angular&logoColor=white" />
+  <img src="https://img.shields.io/badge/Spring%20Boot-Backend-6DB33F?logo=springboot&logoColor=white" />
+  <img src="https://img.shields.io/badge/MySQL-Database-4479A1?logo=mysql&logoColor=white" />
+  <img src="https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white" />
+  <img src="https://img.shields.io/badge/License-Academic-blue" />
+</p>
+
+---
+
+## 📌 Présentation
+
+**FixIt ENSA** est une application web de gestion des demandes de maintenance destinée à faciliter la déclaration, l'affectation et le suivi des incidents au sein d'un établissement d'enseignement.
+
+La plateforme centralise les demandes et permet aux différents utilisateurs de suivre leur traitement depuis la déclaration du problème jusqu'à sa clôture.
+
+## 🎯 Objectifs
+
+- Centraliser les demandes de maintenance.
+- Simplifier la déclaration des incidents.
+- Faciliter l'affectation des interventions aux techniciens.
+- Assurer le suivi de l'état des tickets.
+- Sécuriser l'accès selon les rôles des utilisateurs.
+
+## 👥 Profils utilisateurs
+
+| Profil | Responsabilités |
+|---|---|
+| Administrateur | Administration et gestion globale de la plateforme |
+| Technicien | Consultation et traitement des interventions |
+| Étudiant | Déclaration et suivi des incidents |
+| Enseignant | Déclaration et suivi des incidents |
+
+## ✨ Fonctionnalités principales
+
+- 🔐 Authentification et gestion des accès.
+- 👤 Gestion des utilisateurs et des rôles.
+- 📝 Déclaration des problèmes de maintenance.
+- 🎫 Création et suivi des tickets.
+- 🛠️ Affectation des tickets aux techniciens.
+- 🔄 Mise à jour des statuts des interventions.
+- 📊 Consultation des informations de suivi.
+
+## 🏗️ Architecture technique
+
+L'application repose sur une architecture en trois couches :
+
+```text
+                 UTILISATEURS
+                       |
+                       v
+             FRONTEND - ANGULAR
+          Components | Services | Routes
+                       |
+                HTTP / REST / JSON
+                       |
+                       v
+             BACKEND - SPRING BOOT
+          Spring Security | JWT
+          Controllers | Services
+          Repositories | JPA
+                       |
+                    JDBC
+                       |
+                       v
+                BASE DE DONNÉES
+                     MySQL
+```
+
+### Technologies utilisées
 
 | Couche | Technologies |
 |---|---|
-| Backend | Java 17, Spring Boot 3.3, Spring Security + JWT (jjwt 0.12), Spring Data JPA, springdoc-openapi 2.6 |
-| Frontend | Angular 18 (composants standalone), Angular Material 18, Chart.js 4 |
-| Base de données | MySQL 8.x |
+| Frontend | Angular, TypeScript, Angular Material |
+| Backend | Java 17, Spring Boot 3, Spring MVC |
+| Persistance | Spring Data JPA, Hibernate |
+| Sécurité | Spring Security, JWT |
+| Base de données | MySQL |
+| Documentation API | Swagger / OpenAPI |
+| Gestion de versions | Git, GitHub |
 
+## 📂 Structure du projet
+
+```text
+FixIt-ENSA/
+│
+├── backend/
+│   ├── src/
+│   ├── pom.xml
+│   └── ...
+│
+├── frontend/
+│   ├── src/
+│   ├── package.json
+│   └── ...
+│
+├── .gitignore
+└── README.md
 ```
-fixit-ensa/
-├── database/     schema.sql + data.sql (données de démonstration)
-├── backend/      projet Maven (à importer dans Spring Tools)
-└── frontend/     projet Angular
-```
 
-## 1. Prérequis
+*La structure exacte peut varier selon l'organisation de ton projet.*
 
-JDK 17+, Maven 3.9+ (ou le Maven intégré à Spring Tools), MySQL 8.x, Node.js 20 LTS (ou 18.19+), `npm i -g @angular/cli@18`.
+## ⚙️ Installation et lancement
 
-## 2. Base de données
+### 1. Prérequis
+
+Installer les outils suivants :
+
+- Java JDK 17
+- Maven
+- Node.js et npm
+- Angular CLI
+- MySQL 8
+- Git
+
+### 2. Récupérer le projet
 
 ```bash
-mysql -u root -p < database/schema.sql     # recrée la base fixit_ensa (efface l'existante)
-mysql -u root -p < database/data.sql       # comptes, référentiels et signalements de démonstration
+git clone https://github.com/TON-USERNAME/FixIt-ENSA.git
+cd FixIt-ENSA
 ```
 
-Le schéma est géré par ces scripts (`spring.jpa.hibernate.ddl-auto=none`). Identifiants MySQL par défaut dans
-`backend/src/main/resources/application.yml` : `root` / `root`. Pour les changer sans modifier le fichier :
-variables d'environnement `DB_USERNAME`, `DB_PASSWORD` (et `JWT_SECRET`, `UPLOAD_DIR`).
+### 3. Configurer la base de données
 
-## 3. Backend dans Spring Tools (Eclipse)
+Créer la base de données MySQL :
 
-1. **File ▸ Import ▸ Maven ▸ Existing Maven Projects**.
-2. *Root Directory* : le dossier `fixit-ensa/backend` ▸ **Finish** (attendre le téléchargement des dépendances).
-3. Clic droit sur le projet ▸ **Run As ▸ Spring Boot App** (classe `ma.ensaf.fixit.FixItApplication`).
-4. Si MySQL n'a pas le mot de passe `root` : **Run Configurations ▸ Environment**, ajouter `DB_PASSWORD`.
+```sql
+CREATE DATABASE fixit_ensa;
+```
 
-En ligne de commande : `cd backend && mvn spring-boot:run`.
+Configurer ensuite les paramètres de connexion MySQL dans le fichier de configuration du backend.
 
-- API : http://localhost:8080/api
-- Swagger UI : http://localhost:8080/swagger-ui.html (bouton **Authorize** : coller le jeton JWT retourné par `/api/auth/login`)
-- Les photos sont enregistrées dans `backend/uploads/`.
+Ne pas publier les mots de passe ou les secrets dans GitHub.
 
-## 4. Frontend
+### 4. Lancer le backend
+
+Depuis le dossier backend :
 
 ```bash
-cd frontend
+mvn clean install
+mvn spring-boot:run
+```
+
+Backend : `http://localhost:8080`
+
+Documentation Swagger : `http://localhost:8080/swagger-ui/index.html`
+
+### 5. Lancer le frontend
+
+Depuis le dossier frontend :
+
+```bash
 npm install
-npm start          # http://localhost:4200  (proxy /api -> http://localhost:8080)
+npm start
 ```
 
-## 5. Comptes de démonstration
+Frontend : `http://localhost:4200`
 
-| Rôle | Email | Mot de passe |
-|---|---|---|
-| ADMIN | admin@ensaf.ac.ma | Admin@123 |
-| TECHNICIAN | tech1@ensaf.ac.ma, tech2@…, tech3@… | Tech@123 |
-| STUDENT (étudiant) | student1@ensaf.ac.ma, student2@…, student3@… | Student@123 |
-| STUDENT (enseignant) | teacher1@ensaf.ac.ma | Student@123 |
+## 🔐 Sécurité
 
-## 6. Scénario de test complet (interface)
+La sécurité repose notamment sur :
 
-1. `student1` : **Nouveau signalement** (titre, description, catégorie, bâtiment, salle, photo) ▸ statut **Nouveau**.
-2. `admin` : la cloche affiche la notification ▸ ouvrir le ticket ▸ **Affecter** à `tech1` ▸ statut **Affecté**.
-3. `tech1` : **Mes interventions** ▸ **Démarrer** (En cours) ▸ **Marquer comme résolu** avec une note ▸ **Résolu**.
-4. `student1` : ouvrir le ticket ▸ **Refuser** (motif obligatoire, retour **En cours**) ou **Valider** ▸ **Clôturé**.
-5. Contrôles de permissions : `student2` ne voit pas le ticket de `student1` (403/redirection) ; `tech2` ne voit pas ceux de `tech1` ; seul `admin` accède à **Utilisateurs**.
-6. Tableau de bord : KPI et graphiques (statut, évolution 6 mois, catégorie, bâtiment, priorité, charge des techniciens pour l'admin).
+- Spring Security pour la protection des ressources.
+- JWT pour l'authentification.
+- La gestion des autorisations selon les rôles.
+- La protection des endpoints backend.
+- La validation des données reçues.
 
-## 7. Tests rapides de l'API (curl)
+## 🔄 Processus métier
 
-```bash
-TOKEN=$(curl -s -X POST localhost:8080/api/auth/login -H 'Content-Type: application/json' \
-  -d '{"email":"admin@ensaf.ac.ma","password":"Admin@123"}' | python3 -c 'import sys,json;print(json.load(sys.stdin)["token"])')
+1. L'utilisateur déclare un problème.
+2. Un ticket de maintenance est créé.
+3. Le ticket est affecté à un technicien.
+4. Le technicien effectue l'intervention et actualise le statut.
+5. Le ticket est suivi jusqu'à sa clôture.
 
-curl -s -H "Authorization: Bearer $TOKEN" 'localhost:8080/api/tickets?status=NEW&page=0&size=5'
-curl -s -H "Authorization: Bearer $TOKEN" localhost:8080/api/dashboard/stats
-curl -s -o /dev/null -w '%{http_code}\n' localhost:8080/api/tickets            # 401 sans jeton
-```
+## 🚀 Perspectives d'évolution
 
-Création avec photo :
-```bash
-curl -s -X POST localhost:8080/api/tickets -H "Authorization: Bearer $TOKEN" \
-  -F title='Test' -F description='Description' -F categoryId=1 -F buildingId=1 -F roomId=1 -F priority=HIGH \
-  -F photo=@photo.jpg
-```
+- Notifications en temps réel.
+- Tableau de bord statistique avancé.
+- Historique détaillé des interventions.
+- Déploiement avec Docker.
+- Automatisation du pipeline CI/CD.
 
-## 8. Règles de gestion
+## 👩‍💻 Projet académique
 
-| Action | ADMIN | TECHNICIAN | STUDENT (étudiant/enseignant) |
-|---|:-:|:-:|:-:|
-| Créer un signalement | ✓ | ✗ | ✓ |
-| Voir les signalements | tous | ceux qui lui sont affectés | les siens |
-| Affecter / réaffecter | ✓ | ✗ | ✗ |
-| Démarrer / résoudre | ✗ | ✓ (ses tickets) | ✗ |
-| Valider (CLOSED) ou refuser | ✓ | ✗ | ✓ (ses tickets) |
-| Gérer comptes et référentiels | ✓ | ✗ | ✗ |
+**Projet :** FixIt ENSA  
+**Établissement :** École Nationale des Sciences Appliquées de Fès  
+**Domaine :** Développement Web et JEE  
+**Stack :** Angular · Spring Boot · MySQL
 
-Workflow : `NEW → ASSIGNED → IN_PROGRESS → RESOLVED → CLOSED` ; un refus de validation ramène à `IN_PROGRESS`.
-Toute transition invalide retourne `400`. Chaque transition est tracée dans `ticket_history` et notifie les personnes concernées.
+---
 
-## 9. Sécurité
-
-JWT stateless (8 h), mots de passe BCrypt, CORS limité à `http://localhost:4200`, photos servies uniquement aux personnes
-ayant accès au ticket (le front les charge avec le jeton), contrôle du type et de la signature des images, noms de fichiers générés (UUID).
-**Avant toute mise en production** : définir `JWT_SECRET`, changer les mots de passe de démonstration, servir en HTTPS.
+<p align="center">
+  **FixIt ENSA — Simplifier la gestion de la maintenance.**
+</p>
