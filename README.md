@@ -202,9 +202,9 @@ L'API est documentée automatiquement et testable depuis Swagger UI (bouton **Au
 
 <table>
   <tr>
-    <td width="33%"><img src="docs/images/swagger-users-list.jpg" alt="GET /api/users"><br><sub><code>GET /api/users</code></sub></td>
-    <td width="33%"><img src="docs/images/swagger-users-update.jpg" alt="PUT /api/users/{id}"><br><sub><code>PUT /api/users/{id}</code></sub></td>
-    <td width="33%"><img src="docs/images/swagger-validate.jpg" alt="PATCH /api/tickets/{id}/validate"><br><sub><code>PATCH /api/tickets/{id}/validate</code></sub></td>
+    <td width="33%"><img src="FixIt_ENSA_README/docs/images/swagger-users-list.jpg" alt="GET /api/users"><br><sub><code>GET /api/users</code></sub></td>
+    <td width="33%"><img src="FixIt_ENSA_README/docs/images/swagger-users-update.jpg" alt="PUT /api/users/{id}"><br><sub><code>PUT /api/users/{id}</code></sub></td>
+    <td width="33%"><img src="FixIt_ENSA_README/docs/images/swagger-validate.jpg" alt="PATCH /api/tickets/{id}/validate"><br><sub><code>PATCH /api/tickets/{id}/validate</code></sub></td>
   </tr>
 </table>
 
@@ -289,6 +289,3 @@ fixit-ensa/
 - Jeton de rafraîchissement, plusieurs pièces jointes, export PDF/Excel
 - Migrations de base de données (Flyway/Liquibase)
 
-## 👩‍💻 Équipe
-
-Projet réalisé par **Siham TALBI** et **Ferdaws MASROUR**, sous l'encadrement du **Professeur M. AMANE**, à l'**École Nationale des Sciences Appliquées de Fès**.
